@@ -61,6 +61,7 @@ Läuft Knitplace als App mit eingebauter Web-Ansicht, ist Teilen und Herunterlad
 |---|---|
 | `?lang=de` / `?lang=en` | Sprache festlegen |
 | `?embed=1` | Einbettungs-Ansicht erzwingen (in einem iframe passiert das automatisch) |
+| `?theme=light` / `?theme=dark` / `?theme=auto` | Hell/Dunkel festlegen. Eingebettet ist die Seite standardmäßig hell (transparenter Hintergrund auf heller Knitplace-Seite); `auto` folgt der Geräteeinstellung |
 | `?share=https://…` | Link, den „Strickfreund:in herausfordern“ verschickt |
 
 ## Anpassen
