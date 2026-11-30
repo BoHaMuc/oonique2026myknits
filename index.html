@@ -31,6 +31,7 @@
   --fg: #2B1E1A;
   --muted: #5E4A45;
   --line: #EADBCD;
+  --line-strong: #BFA99C;
   --coral: #E2654F;
   --coral-text: #B8432F;
   --coral-ink: #FFF7EE;
@@ -41,13 +42,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #1C1513; --surface: #261D1A; --fg: #F6EADF; --muted: #C9B4AA;
-    --line: #3D302B; --coral: #EE7A63; --coral-text: #F08A75; --coral-ink: #1C1513; --focus: #F6EADF;
+    --line: #3D302B; --line-strong: #6E5A52; --coral: #EE7A63; --coral-text: #F08A75; --coral-ink: #1C1513; --focus: #F6EADF;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #1C1513; --surface: #261D1A; --fg: #F6EADF; --muted: #C9B4AA;
-  --line: #3D302B; --coral: #EE7A63; --coral-text: #F08A75; --coral-ink: #1C1513; --focus: #F6EADF;
+  --line: #3D302B; --line-strong: #6E5A52; --coral: #EE7A63; --coral-text: #F08A75; --coral-ink: #1C1513; --focus: #F6EADF;
   color-scheme: dark;
 }
 
@@ -163,10 +164,20 @@ label.lbl output { color: var(--coral-text); margin-left: 6px; letter-spacing: 0
 .chip input, .sw input { position: absolute; opacity: 0; pointer-events: none; }
 .chip span {
   display: inline-flex; align-items: center; min-height: 42px; padding: 8px 14px; border-radius: 999px;
-  border: 1.5px solid var(--line); background: var(--surface); cursor: pointer;
+  border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--fg); cursor: pointer;
   font-size: 14px; font-weight: 500;
 }
-.chip input:checked + span { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+@media (hover: hover) { .chip span:hover { border-color: var(--fg); } }
+/* Gewählt: gefüllt, fett, mit Häkchen, damit die Auswahl ohne Farbvergleich erkennbar ist */
+.chip input:checked + span {
+  background: var(--fg); color: var(--bg); border-color: var(--fg); font-weight: 700;
+  padding-left: 11px; box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--coral);
+}
+.chip input:checked + span::before {
+  content: ""; width: 16px; height: 16px; margin-right: 6px; flex: none; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 .chip { position: relative; }
 
 .swatches { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
