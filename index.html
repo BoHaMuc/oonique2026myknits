@@ -555,7 +555,9 @@ body.embed .topbar { justify-content: flex-end; }
      ============================================================ */
   const CONFIG = {
     hashtag: "#oonique2026myknits",   // der Code-Hashtag für die Verlosung
-    handle: "@oonique",               // Instagram-Account, der markiert werden soll
+    handle: "@oonique.official",      // Pflicht-Markierung: jede Story / jeder Beitrag damit ist ein Los
+    extraHandles: ["@knitplace.app", "@oonique.international"], // optional, für mehr Reichweite
+    prize: { de: "Garn für dein Wunschprojekt 2027", en: "yarn for your dream project of 2027" }, // Gewinn
     year: 2026,
     shareUrl: "",                     // Link für "Freund:in herausfordern". Leer = Adresse dieser Seite (bzw. der einbettenden Seite)
     termsUrl: "",                     // Link zu den Teilnahmebedingungen. Leer = "folgen"
@@ -567,11 +569,11 @@ body.embed .topbar { justify-content: flex-end; }
       title: "Mein Strickjahr {year} · {tag}",
       kicker: "Pop-up-Space · Knitplace × OONIQUE",
       h1: "Dein Strickjahr {year}",
-      intro: "Erstell deine persönliche Jahreskarte, teil sie auf Instagram und lande im Lostopf. Jeder Post mit {tag} ist ein Los: OONIQUE verlost Garn für dein Wunschprojekt 2027.",
+      intro: "Erstell deine persönliche Jahreskarte, teil sie auf Instagram und lande im Lostopf. Jede Story und jeder Beitrag mit Markierung von {handle} ist ein Los: OONIQUE verlost {prize}.",
       s1t: "Karte erstellen", s1d: "FOs, WIPs, UFOs und Testknits eintragen, dein Foto einsetzen, Text und Bild verschieben. Fertig.",
-      s2t: "Auf Instagram teilen", s2d: "Als Beitrag, Reel oder Story. Markier {handle}, damit wir dich sehen.",
-      s3t: "Code-Hashtag setzen", s3d: "{tag} in die Caption. Dein Profil muss öffentlich sein.",
-      codeLbl: "Dein Los-Code", copyTag: "Hashtag kopieren",
+      s2t: "{handle} markieren", s2d: "In deiner Story oder deinem Beitrag. Damit bist du im Lostopf. Dein Profil muss öffentlich sein.",
+      s3t: "Optional: mehr Reichweite", s3d: "Zusätzlich {extra} markieren, bei Beiträgen auch {tag} in die Caption.",
+      codeLbl: "Für dein Los markieren", copyTag: "Handle kopieren",
       appHint: "Tipp: Speichern und Teilen klappt am besten im Browser deines Handys. Kopier dir den Link und öffne ihn in Safari oder Chrome.",
       copyLink: "Link kopieren", copied: "Kopiert",
       exampleNote: "Die Felder sind mit Beispielwerten gefüllt. Einfach überschreiben, die Karte aktualisiert sich sofort.",
@@ -632,20 +634,20 @@ body.embed .topbar { justify-content: flex-end; }
       stHold: "Halte das Bild gedrückt, um es in deinen Fotos zu sichern.",
       nextTitle: "Fast im Lostopf!",
       next1: "Im Teilen-Menü Instagram wählen oder das Bild aus deiner Galerie als Beitrag posten.",
-      next2: "Caption einfügen, sie ist schon kopiert. Damit stehen {tag}, {handle} und deine Designer:innen drin und werden markiert.",
+      next2: "Caption einfügen, sie ist schon kopiert. Darin stehen {handle} (dein Los), {extra}, {tag} und deine Designer:innen, alle werden markiert.",
       next3: "Profil öffentlich lassen. Fertig ist dein Los.",
       next1s: "In Instagram eine Story erstellen und das Bild aus deiner Galerie wählen (oder im Teilen-Menü Instagram → Story).",
-      next2s: "Einen #-Sticker mit {tag} und einen @-Erwähnung-Sticker mit {handle} setzen, gern auch für deine:n Designer:in. Text im Bild erkennt Instagram nicht als Markierung.",
+      next2s: "Einen @-Erwähnung-Sticker mit {handle} setzen, das ist dein Los. Optional für mehr Reichweite: auch {extra}, gern auch deine:n Designer:in. Text im Bild zählt nicht als Markierung.",
       next3s: "Story öffentlich teilen. Fertig ist dein Los.",
       stPreparing: "Karte wird vorbereitet …",
       stShared: "Fertig! Jetzt auf Instagram posten, die Schritte stehen unten.",
-      stSaved: "Gespeichert. Ab damit auf Instagram, mit {tag}!",
+      stSaved: "Gespeichert. Ab damit auf Instagram, mit Markierung von {handle}!",
       stReady: "Deine Karte ist fertig.",
       stCaption: "Caption kopiert. Jetzt einfügen und posten!",
-      stTag: "{tag} kopiert.",
+      stTag: "{handle} kopiert.",
       stSelect: "Text ist markiert, jetzt mit Strg/Cmd + C kopieren.",
       stLink: "Link kopiert. Schick ihn deiner Strickgruppe!",
-      challengeText: "Wie war dein Strickjahr {year}? Mach deine Karte und gewinn Garn von OONIQUE 🧶 {tag}",
+      challengeText: "Wie war dein Strickjahr {year}? Mach deine Karte und mach mit bei der Verlosung von OONIQUE 🧶 {tag}",
       cardTitle: "MEIN STRICKJAHR {year}", cardFav: "Lieblingsprojekt {year}",
       card_fo: "FOs", card_wip: "WIPs", card_ufo: "UFOs", card_tests: "Testknits",
       cardSkeins: "{n} Knäuel verstrickt", cardFrogged: "{n}× geribbelt",
@@ -658,11 +660,11 @@ body.embed .topbar { justify-content: flex-end; }
       title: "My Year in Knits {year} · {tag}",
       kicker: "Pop-up space · Knitplace × OONIQUE",
       h1: "Your Year in Knits {year}",
-      intro: "Create your personal year-in-knits card, share it on Instagram and enter the draw. Every post with {tag} counts as one entry: OONIQUE is giving away yarn for your dream project of 2027.",
+      intro: "Create your personal year-in-knits card, share it on Instagram and enter the draw. Every story and post tagging {handle} counts as one entry: OONIQUE is giving away {prize}.",
       s1t: "Create your card", s1d: "Add your FOs, WIPs, UFOs and testknits, insert your photo, move text and image. Done.",
-      s2t: "Share on Instagram", s2d: "As a post, reel or story. Tag {handle} so we can see you.",
-      s3t: "Add the code hashtag", s3d: "Put {tag} in your caption. Your profile needs to be public.",
-      codeLbl: "Your entry code", copyTag: "Copy hashtag",
+      s2t: "Tag {handle}", s2d: "In your story or post. That puts you in the draw. Your profile needs to be public.",
+      s3t: "Optional: more reach", s3d: "Also tag {extra}, and add {tag} to the caption of posts.",
+      codeLbl: "Tag for your entry", copyTag: "Copy handle",
       appHint: "Tip: saving and sharing works best in your phone's browser. Copy the link and open it in Safari or Chrome.",
       copyLink: "Copy link", copied: "Copied",
       exampleNote: "The fields are filled with sample values. Just type over them, the card updates instantly.",
@@ -723,20 +725,20 @@ body.embed .topbar { justify-content: flex-end; }
       stHold: "Long-press the image to save it to your photos.",
       nextTitle: "Almost in the draw!",
       next1: "Pick Instagram in the share menu, or post the image from your gallery as a post.",
-      next2: "Paste the caption, it is already copied. It contains {tag}, {handle} and your designers, so they get tagged.",
+      next2: "Paste the caption, it is already copied. It contains {handle} (your entry), {extra}, {tag} and your designers, so they all get tagged.",
       next3: "Keep your profile public. That is your entry.",
       next1s: "Create a story in Instagram and pick the image from your gallery (or share menu → Instagram → Story).",
-      next2s: "Add a # sticker with {tag} and an @mention sticker with {handle}, and your designer if you like. Instagram does not treat text in the image as a tag.",
+      next2s: "Add an @mention sticker with {handle}, that is your entry. Optional for more reach: also {extra}, plus your designer. Text in the image does not count as a tag.",
       next3s: "Share the story publicly. That is your entry.",
       stPreparing: "Preparing your card …",
       stShared: "Done! Now post it on Instagram, the steps are below.",
-      stSaved: "Saved. Now post it on Instagram with {tag}!",
+      stSaved: "Saved. Now post it on Instagram and tag {handle}!",
       stReady: "Your card is ready.",
       stCaption: "Caption copied. Paste it and post!",
-      stTag: "{tag} copied.",
+      stTag: "{handle} copied.",
       stSelect: "Text is selected, now copy with Ctrl/Cmd + C.",
       stLink: "Link copied. Send it to your knitting group!",
-      challengeText: "How was your {year} in knits? Make your card and win yarn from OONIQUE 🧶 {tag}",
+      challengeText: "How was your {year} in knits? Make your card and join the OONIQUE draw 🧶 {tag}",
       cardTitle: "MY YEAR IN KNITS {year}", cardFav: "Favorite project {year}",
       card_fo: "FOs", card_wip: "WIPs", card_ufo: "UFOs", card_tests: "Testknits",
       cardSkeins: "{n} skeins knit up", cardFrogged: "frogged {n}×",
@@ -812,7 +814,10 @@ body.embed .topbar { justify-content: flex-end; }
   function t(key, extra) {
     let s = I18N[state.lang][key];
     if (s == null) s = I18N.de[key] || key;
-    s = s.replace(/\{tag\}/g, CONFIG.hashtag).replace(/\{handle\}/g, CONFIG.handle).replace(/\{year\}/g, CONFIG.year);
+    const ex = CONFIG.extraHandles, and = state.lang === "en" ? " and " : " und ";
+    const exList = ex.length > 1 ? ex.slice(0, -1).join(", ") + and + ex[ex.length - 1] : ex.join("");
+    s = s.replace(/\{tag\}/g, CONFIG.hashtag).replace(/\{handle\}/g, CONFIG.handle).replace(/\{year\}/g, CONFIG.year)
+      .replace(/\{extra\}/g, exList).replace(/\{prize\}/g, CONFIG.prize[state.lang] || CONFIG.prize.de);
     if (extra) Object.keys(extra).forEach((k) => { s = s.replace(new RegExp("\\{" + k + "\\}", "g"), extra[k]); });
     return s;
   }
@@ -918,7 +923,7 @@ body.embed .topbar { justify-content: flex-end; }
       l.title = t("color_" + i); l.querySelector("input").setAttribute("aria-label", t("color_" + i));
     });
     $("customColor").setAttribute("aria-label", t("colorCustom"));
-    $("codeTag").textContent = CONFIG.hashtag;
+    $("codeTag").textContent = CONFIG.handle;
     canvas.setAttribute("aria-label", t("canvasLabel"));
     $("preview").setAttribute("aria-label", t("previewLabel"));
     $("fallbackImg").alt = t("canvasLabel");
@@ -1358,8 +1363,9 @@ body.embed .topbar { justify-content: flex-end; }
     if (wish) lines.push((de ? "Und 2027 kommt endlich: " : "And in 2027, finally: ") + wish + " ✨");
     lines.push("");
     lines.push(de
-      ? "Mach deine eigene Karte im Knitplace von " + CONFIG.handle + " und gewinn Garn für dein Wunschprojekt."
-      : "Make your own card at Knitplace by " + CONFIG.handle + " and win yarn for your dream project.");
+      ? "Mach deine eigene Karte im Knitplace und mach mit bei der Verlosung von " + CONFIG.handle + "."
+      : "Make your own card at Knitplace and join the draw by " + CONFIG.handle + ".");
+    lines.push([CONFIG.handle].concat(CONFIG.extraHandles).join(" "));
     lines.push(CONFIG.hashtag + (de
       ? " #knitplace #oonique #strickjahr" + CONFIG.year + " #stricken #strickenmachtglücklich"
       : " #knitplace #oonique #yearinknits #knittersofinstagram #knitting"));
@@ -1420,7 +1426,7 @@ body.embed .topbar { justify-content: flex-end; }
     share: () => withBlob((blob) => { if (isTouch) toGallery(blob); else download(blob); }),
     save: () => withBlob((blob) => { if (isTouch) toGallery(blob); else download(blob); }),
     copyCaption: () => copyText(caption(), t("stCaption")),
-    copyTag: () => copyText(CONFIG.hashtag, t("stTag")),
+    copyTag: () => copyText(CONFIG.handle, t("stTag")),
     challenge: () => {
       const url = shareUrl(), text = t("challengeText");
       if (isTouch && navigator.share) {

@@ -71,7 +71,9 @@ Ganz oben im `<script>` steht der Block `CONFIG`:
 ```js
 const CONFIG = {
   hashtag: "#oonique2026myknits",
-  handle: "@oonique",
+  handle: "@oonique.official",                               // Pflicht-Markierung = Los
+  extraHandles: ["@knitplace.app", "@oonique.international"], // optional, mehr Reichweite
+  prize: { de: "…", en: "…" },                                // Gewinn im Einleitungstext
   year: 2026,
   shareUrl: "",   // z. B. die Knitplace-Seite mit dem Embed
   termsUrl: ""    // Link zu den Teilnahmebedingungen
@@ -84,4 +86,4 @@ Alle Texte beider Sprachen stehen direkt darunter in `I18N`.
 
 - Teilnahmebedingungen und Auslosungsdatum (Link in `termsUrl` eintragen, dann erscheint er im Footer).
 - `shareUrl` auf die Knitplace-Seite setzen, damit Empfehlungen dort landen und nicht auf der GitHub-Adresse.
-- Hashtags in Stories sind nicht durchsuchbar und Stories verschwinden nach 24 Stunden. Story-Teilnahmen findet ihr nur über die `@oonique`-Markierung, Beiträge und Reels über den Hashtag.
+- Hashtags in Stories sind nicht durchsuchbar und Stories verschwinden nach 24 Stunden. Teilnahme zählt deshalb über die `@oonique.official`-Markierung (Story und Beitrag); der Hashtag ist bei Beiträgen ein Extra.
