@@ -283,6 +283,9 @@ label.btn { display: inline-flex; align-items: center; justify-content: center; 
 .fallback { display: grid; gap: 8px; width: 100%; max-width: 340px; }
 .fallback img { border-radius: 12px; width: 100%; }
 .fallback p { margin: 0; font-size: 13px; color: var(--muted); text-align: center; }
+.fallback .fallback-title { font-size: 15px; font-weight: 700; color: var(--fg); }
+.fallback .btn { justify-self: center; text-decoration: none; }
+.photo-box { display: grid; gap: 12px; width: 100%; max-width: 340px; }
 textarea.caption-src { position: absolute; left: -9999px; }
 
 .next {
@@ -314,7 +317,7 @@ footer a { color: inherit; }
   main { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .preview { position: static; order: -1; }
   .ig-wrap { max-width: min(300px, 74vw); }
-  .actions, .fallback, .next, .editbar { max-width: 420px; }
+  .actions, .fallback, .next, .editbar, .photo-box { max-width: 420px; }
   .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   body:not(.embed) .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
   body:not(.embed) .mbar {
@@ -428,21 +431,6 @@ body.embed .topbar { justify-content: flex-end; }
         <input type="text" id="handle" maxlength="28" placeholder="@" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
       </fieldset>
 
-      <fieldset>
-        <legend id="photoLegend"></legend>
-        <div class="upload">
-          <label class="btn small" for="photo" data-i18n="photoPick"></label>
-          <input type="file" id="photo" accept="image/*" hidden>
-          <button type="button" class="btn small" id="removePhoto" hidden data-i18n="photoRemove"></button>
-          <span class="file-name" id="photoName"></span>
-        </div>
-      </fieldset>
-
-      <fieldset id="zoomField" hidden>
-        <label class="lbl" for="pzoom"><span data-i18n="zoomLbl"></span><output id="zoomOut" for="pzoom"></output></label>
-        <input type="range" id="pzoom" min="100" max="400" step="5" value="100">
-      </fieldset>
-
       <fieldset id="colorField">
         <legend data-i18n="colorLegend"></legend>
         <div class="swatches" id="swatches">
@@ -493,6 +481,22 @@ body.embed .topbar { justify-content: flex-end; }
           <div class="ig-cap"><b data-ig-name></b> <span id="igCap"></span></div>
         </div>
       </div>
+      <div class="photo-box">
+        <fieldset>
+          <legend id="photoLegend"></legend>
+          <div class="upload">
+            <label class="btn small" for="photo" data-i18n="photoPick"></label>
+            <input type="file" id="photo" accept="image/*" hidden>
+            <button type="button" class="btn small" id="removePhoto" hidden data-i18n="photoRemove"></button>
+            <span class="file-name" id="photoName"></span>
+          </div>
+        </fieldset>
+
+        <fieldset id="zoomField" hidden>
+          <label class="lbl" for="pzoom"><span data-i18n="zoomLbl"></span><output id="zoomOut" for="pzoom"></output></label>
+          <input type="range" id="pzoom" min="100" max="400" step="5" value="100">
+        </fieldset>
+      </div>
       <div class="editbar">
         <div class="row">
           <div class="seg" role="group" aria-label="Bearbeiten / Edit">
@@ -515,15 +519,17 @@ body.embed .topbar { justify-content: flex-end; }
       </div>
       <p class="status" id="status" role="status"></p>
       <div class="fallback" id="fallback" hidden>
+        <p class="fallback-title" data-i18n="fallbackTitle"></p>
         <img id="fallbackImg" alt="">
         <p data-i18n="fallbackHint"></p>
+        <a class="btn small" id="openIg" href="https://www.instagram.com/" target="_blank" rel="noopener" data-i18n="openIg"></a>
       </div>
       <div class="next" id="next" hidden>
         <h2 data-i18n="nextTitle"></h2>
         <ol>
-          <li data-i18n="next1"></li>
-          <li data-i18n="next2"></li>
-          <li data-i18n="next3"></li>
+          <li data-next="1"></li>
+          <li data-next="2"></li>
+          <li data-next="3"></li>
         </ol>
         <button type="button" class="btn small" data-act="copyCaption" data-i18n="copyCaptionAgain"></button>
         <button type="button" class="btn small" data-act="challenge" data-i18n="challenge"></button>
@@ -600,7 +606,7 @@ body.embed .topbar { justify-content: flex-end; }
       typeHint: "Automatisch ergibt aus deinen Zahlen gerade: {type}",
       bestLbl: "Dein Lieblingsprojekt {year}",
       designerLbl: "Lieblingsdesigner:in {year} taggen (optional)",
-      designerHint: "Instagram-Handle eintragen, bis zu drei mit Leerzeichen getrennt. Steht auf der Karte und als @-Markierung in deiner Caption, so sieht dein:e Designer:in den Post.",
+      designerHint: "Instagram-Handle eintragen, bis zu drei mit Leerzeichen getrennt. Steht auf der Karte und in der kopierten Caption. Markiert wird erst auf Instagram: im Beitrag durch Einfügen der Caption, in der Story mit einem @-Erwähnung-Sticker.",
       cardDesigner: "Design:", capDesigner: "Lieblingsdesigner:in {year}: ",
       handleLbl: "Dein Name oder Instagram-Handle (optional)",
       photoLegend_card: "Dein Foto", photoLegend_sticker: "Vorschau mit deinem Foto (optional)",
@@ -617,16 +623,22 @@ body.embed .topbar { justify-content: flex-end; }
       panelHint: "Bei unruhigen Fotos oder Videos: Fläche einschalten, dann bleibt alles lesbar.",
       wishLbl: "Dein Wunschprojekt 2027 (für die Caption)",
       wishHint: "Das Projekt, das schon ewig auf deiner Liste steht. Genau dafür verlosen wir das Garn. Es steht nicht auf der Karte, sondern in deiner Caption.",
-      share: "Auf Instagram teilen", shareDesktop: "Karte herunterladen",
+      share: "Bild sichern & auf Instagram teilen", shareDesktop: "Karte herunterladen",
       save: "Bild speichern", copyCaption: "Caption kopieren", copyCaptionAgain: "Caption nochmal kopieren",
       challenge: "Strickfreund:in herausfordern",
-      fallbackHint: "Lang auf das Bild tippen (am Computer: Rechtsklick) und „Bild sichern“ wählen.",
+      fallbackTitle: "Bild in deine Fotos sichern",
+      fallbackHint: "Bild gedrückt halten und „Zu Fotos hinzufügen“ wählen (Android: „Bild herunterladen“). Dann Instagram öffnen und das Bild aus deiner Galerie posten. Die Caption ist schon kopiert.",
+      openIg: "Instagram öffnen",
+      stHold: "Halte das Bild gedrückt, um es in deinen Fotos zu sichern.",
       nextTitle: "Fast im Lostopf!",
-      next1: "Instagram wählen und als Beitrag, Reel oder Story posten.",
-      next2: "Caption einfügen. Sie liegt schon in deiner Zwischenablage.",
-      next3: "{handle} markieren und {tag} drinlassen. Fertig ist dein Los. Tipp: Designer:in zusätzlich im Bild markieren.",
+      next1: "Im Teilen-Menü Instagram wählen oder das Bild aus deiner Galerie als Beitrag posten.",
+      next2: "Caption einfügen, sie ist schon kopiert. Damit stehen {tag}, {handle} und deine Designer:innen drin und werden markiert.",
+      next3: "Profil öffentlich lassen. Fertig ist dein Los.",
+      next1s: "In Instagram eine Story erstellen und das Bild aus deiner Galerie wählen (oder im Teilen-Menü Instagram → Story).",
+      next2s: "Einen #-Sticker mit {tag} und einen @-Erwähnung-Sticker mit {handle} setzen, gern auch für deine:n Designer:in. Text im Bild erkennt Instagram nicht als Markierung.",
+      next3s: "Story öffentlich teilen. Fertig ist dein Los.",
       stPreparing: "Karte wird vorbereitet …",
-      stShared: "Geteilt! Caption einfügen, {handle} markieren, {tag} nicht vergessen.",
+      stShared: "Fertig! Jetzt auf Instagram posten, die Schritte stehen unten.",
       stSaved: "Gespeichert. Ab damit auf Instagram, mit {tag}!",
       stReady: "Deine Karte ist fertig.",
       stCaption: "Caption kopiert. Jetzt einfügen und posten!",
@@ -685,7 +697,7 @@ body.embed .topbar { justify-content: flex-end; }
       typeHint: "Automatic currently makes you: {type}",
       bestLbl: "Your favorite project of {year}",
       designerLbl: "Tag your favorite designer of {year} (optional)",
-      designerHint: "Enter their Instagram handle, up to three separated by spaces. It shows on the card and as an @mention in your caption, so your designer sees the post.",
+      designerHint: "Enter their Instagram handle, up to three separated by spaces. It shows on the card and in the copied caption. Instagram only tags them when you post: paste the caption in a post, or add an @mention sticker in a story.",
       cardDesigner: "Design:", capDesigner: "Favorite designer {year}: ",
       handleLbl: "Your name or Instagram handle (optional)",
       photoLegend_card: "Your photo", photoLegend_sticker: "Preview with your photo (optional)",
@@ -702,16 +714,22 @@ body.embed .topbar { justify-content: flex-end; }
       panelHint: "For busy photos or videos: switch the backdrop on and everything stays readable.",
       wishLbl: "Your dream project for 2027 (for the caption)",
       wishHint: "The one that has been on your list forever. That is what we are giving the yarn away for. It goes in your caption, not on the card.",
-      share: "Share to Instagram", shareDesktop: "Download card",
+      share: "Save image & share to Instagram", shareDesktop: "Download card",
       save: "Save image", copyCaption: "Copy caption", copyCaptionAgain: "Copy caption again",
       challenge: "Challenge a knitting friend",
-      fallbackHint: "Long-press the image (on a computer: right-click) and choose “Save image”.",
+      fallbackTitle: "Save the image to your photos",
+      fallbackHint: "Long-press the image and choose “Add to Photos” (Android: “Download image”). Then open Instagram and post it from your gallery. The caption is already copied.",
+      openIg: "Open Instagram",
+      stHold: "Long-press the image to save it to your photos.",
       nextTitle: "Almost in the draw!",
-      next1: "Pick Instagram and post it as a post, reel or story.",
-      next2: "Paste the caption. It is already on your clipboard.",
-      next3: "Tag {handle} and keep {tag} in. That is your entry. Tip: also tag your designer in the image.",
+      next1: "Pick Instagram in the share menu, or post the image from your gallery as a post.",
+      next2: "Paste the caption, it is already copied. It contains {tag}, {handle} and your designers, so they get tagged.",
+      next3: "Keep your profile public. That is your entry.",
+      next1s: "Create a story in Instagram and pick the image from your gallery (or share menu → Instagram → Story).",
+      next2s: "Add a # sticker with {tag} and an @mention sticker with {handle}, and your designer if you like. Instagram does not treat text in the image as a tag.",
+      next3s: "Share the story publicly. That is your entry.",
       stPreparing: "Preparing your card …",
-      stShared: "Shared! Paste the caption, tag {handle} and keep {tag}.",
+      stShared: "Done! Now post it on Instagram, the steps are below.",
       stSaved: "Saved. Now post it on Instagram with {tag}!",
       stReady: "Your card is ready.",
       stCaption: "Caption copied. Paste it and post!",
@@ -858,7 +876,7 @@ body.embed .topbar { justify-content: flex-end; }
   }
   function buildChips() {
     chipGroup($("formats"), "format", Object.keys(FORMATS).map((k) => ({ key: k, label: t("fmt_" + k) })), state.format,
-      (v) => { state.format = v; applyFormat(); });
+      (v) => { state.format = v; applyFormat(); renderNext(); });
     chipGroup($("types"), "type", ["auto"].concat(TYPE_KEYS, ["none"]).map((k) => ({ key: k, label: t("type_" + k) })), state.type,
       (v) => { state.type = v; });
     chipGroup($("inks"), "ink", ["auto", "white", "dark"].map((k) => ({ key: k, label: t("ink_" + k) })), state.ink,
@@ -889,6 +907,7 @@ body.embed .topbar { justify-content: flex-end; }
     document.documentElement.lang = state.lang;
     document.title = t("title");
     document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+    if (typeof renderNext === "function") renderNext();
     document.querySelectorAll("[data-share-label]").forEach((el) => { el.textContent = t(isTouch ? "share" : "shareDesktop"); });
     document.querySelectorAll('[data-act="save"]').forEach((el) => { el.hidden = !isTouch; }); // am Desktop lädt der Hauptknopf schon herunter
     document.querySelectorAll("button[data-lang]").forEach((b) => { b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang)); });
@@ -1317,7 +1336,11 @@ body.embed .topbar { justify-content: flex-end; }
     img.classList.toggle("checker", st);
     $("fallback").hidden = false;
   }
-  function showNext() { $("next").hidden = false; }
+  function renderNext() {
+    const story = state.format !== "post";
+    document.querySelectorAll("[data-next]").forEach((el) => { el.textContent = t("next" + el.dataset.next + (story ? "s" : "")); });
+  }
+  function showNext() { renderNext(); $("next").hidden = false; }
 
   function caption() {
     const best = $("best").value.trim(), wish = $("wish").value.trim(), type = typeName();
@@ -1366,6 +1389,24 @@ body.embed .topbar { justify-content: flex-end; }
     showNext();
   }
 
+  // Handy: Teilen-Menü (enthält „Bild sichern“ = Fotos und Instagram). Wo es gesperrt ist (z. B. iframe ohne
+  // allow="web-share", App-Ansicht), Bild zum Gedrückthalten zeigen statt in „Downloads“ zu laden.
+  function toGallery(blob) {
+    copyText(caption(), "", true); // Caption liegt beim Posten schon in der Zwischenablage
+    const file = new File([blob], fileName(blob), { type: blob.type });
+    let can = false;
+    try { can = !!navigator.canShare && navigator.canShare({ files: [file] }); } catch (e) {}
+    if (!can) { showHoldToSave(); return; }
+    navigator.share({ files: [file] }).then(
+      () => { setStatus(t("stShared")); showNext(); },
+      (err) => { if (err && err.name === "AbortError") { setStatus(""); return; } showHoldToSave(); }
+    );
+  }
+  function showHoldToSave() {
+    showFallback(); showNext(); setStatus(t("stHold"));
+    try { $("fallback").scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+  }
+
   function withBlob(fn) {
     if (state.blob) { fn(state.blob); return; }
     setStatus(t("stPreparing"));
@@ -1376,18 +1417,8 @@ body.embed .topbar { justify-content: flex-end; }
   }
 
   const ACTIONS = {
-    share: () => withBlob((blob) => {
-      copyText(caption(), "", true); // Caption liegt beim Posten schon in der Zwischenablage
-      const file = new File([blob], fileName(blob), { type: blob.type });
-      let can = false;
-      try { can = isTouch && !!navigator.canShare && navigator.canShare({ files: [file] }); } catch (e) {}
-      if (!can) { download(blob); return; }
-      navigator.share({ files: [file] }).then(
-        () => { setStatus(t("stShared")); showNext(); },
-        (err) => { if (err && err.name === "AbortError") { setStatus(""); return; } download(blob); }
-      );
-    }),
-    save: () => withBlob(download),
+    share: () => withBlob((blob) => { if (isTouch) toGallery(blob); else download(blob); }),
+    save: () => withBlob((blob) => { if (isTouch) toGallery(blob); else download(blob); }),
     copyCaption: () => copyText(caption(), t("stCaption")),
     copyTag: () => copyText(CONFIG.hashtag, t("stTag")),
     challenge: () => {
