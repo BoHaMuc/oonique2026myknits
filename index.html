@@ -1096,13 +1096,37 @@ body.embed .topbar { justify-content: flex-end; }
   });
 
   /* ---------- Karte zeichnen ---------- */
+  // Weichgezeichnete Kopie des Fotos füllt Ränder, die beim freien Verschieben frei werden (wie bei Instagram)
+  function blurFill(img, H) {
+    const cover = Math.max(W / img.width, H / img.height) * 1.15, bw = img.width * cover, bh = img.height * cover;
+    ctx.save();
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+    if ("filter" in ctx) {
+      ctx.filter = "blur(48px)";
+      ctx.drawImage(img, (W - bw) / 2, (H - bh) / 2, bw, bh);
+      ctx.filter = "none";
+    } else {
+      if (!img._tiny) {
+        const t = document.createElement("canvas"), f = 20 / Math.max(img.width, img.height);
+        t.width = Math.max(1, Math.round(img.width * f)); t.height = Math.max(1, Math.round(img.height * f));
+        t.getContext("2d").drawImage(img, 0, 0, t.width, t.height);
+        img._tiny = t;
+      }
+      ctx.drawImage(img._tiny, (W - bw) / 2, (H - bh) / 2, bw, bh);
+    }
+    ctx.fillStyle = "rgba(0,0,0,.18)"; ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
   function drawPhoto(H) {
     const img = state.photo, base = Math.max(W / img.width, H / img.height), sc = base * state.photoZ;
     const dw = img.width * sc, dh = img.height * sc;
-    const mx = Math.max(0, (dw - W) / 2), my = Math.max(0, (dh - H) / 2);
+    // Frei verschiebbar, auch ohne Zoom; ein gutes Stück des Fotos bleibt immer im Bild
+    const mx = Math.max(0, (dw - W) / 2) + W * 0.4, my = Math.max(0, (dh - H) / 2) + H * 0.4;
     const cx = Math.max(-mx, Math.min(mx, state.photoX * W)), cy = Math.max(-my, Math.min(my, state.photoY * H));
     state.photoX = cx / W; state.photoY = cy / H;
-    ctx.drawImage(img, (W - dw) / 2 + cx, (H - dh) / 2 + cy, dw, dh);
+    const x = (W - dw) / 2 + cx, y = (H - dh) / 2 + cy;
+    if (x > 0.5 || y > 0.5 || x + dw < W - 0.5 || y + dh < H - 0.5) blurFill(img, H);
+    ctx.drawImage(img, x, y, dw, dh);
   }
   function draw() {
     if (canvas.height !== FORMATS[state.format].h) canvas.height = FORMATS[state.format].h;
